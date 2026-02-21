@@ -84,8 +84,8 @@ BEGIN
         ergebnis[zeile,spalte]:=0;
         FOR hilfe:=1 TO 4 DO
           ergebnis[zeile,spalte]:=ergebnis[zeile,spalte]+
-                                          matrix1[hilfe,spalte]*
-                                          matrix2[zeile,hilfe];
+                                          matrix1[zeile,hilfe]*
+                                          matrix2[hilfe,spalte];
       END;
 END;
 
