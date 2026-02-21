@@ -725,47 +725,50 @@ var
 
 begin
   temp_vek:=nil;
-  new(neu_vek);
   aktuell_vek:=anfang_vek^.next;
-  for i:=1 to 4 do
-    neu_vek^.vektor[i]:=anfang_vek^.vektor[i];
+
+  new(neu_vek);
+  neu_vek^.vektor:=anfang_vek^.vektor;
   neu_vek^.next:=nil;
+
   temp_vek:=neu_vek;
-    help:=temp_vek;
-    for i:=2 to nofpoints do
-    begin
-      new(neu_vek);
-      for j:=1 to 4 do
-        neu_vek^.vektor:=aktuell_vek^.vektor;
-      neu_vek^.next:=nil;
-      help^.next:=neu_vek;
-      help:=neu_vek;
-      aktuell_vek:=aktuell_vek^.next;
-    end;
-    aktuell_vek:=temp_vek;
-    temp_pl:=nil;
+  help:=temp_vek;
+
+  for i:=2 to nofpoints do
+  begin
+    new(neu_vek);
+    neu_vek^.vektor:=aktuell_vek^.vektor;
+    neu_vek^.next:=nil;
+    help^.next:=neu_vek;
+    help:=neu_vek;
+    aktuell_vek:=aktuell_vek^.next;
+  end;
+  aktuell_vek:=temp_vek;
+
+  temp_pl:=nil;
+  aktuell_pl:=anfang_pl^.next;
+
+  new(neu_pl);
+  neu_pl^.plane:=anfang_pl^.plane;
+  neu_pl^.mitte:=anfang_pl^.mitte;
+  neu_pl^.next:=nil;
+  neu_pl^.visible:=true;
+  
+  temp_pl:=neu_pl;
+  help2:=temp_pl;
+  
+  for i:=2 to nofpolys do
+  begin
     new(neu_pl);
-    aktuell_pl:=anfang_pl^.next;
-    for i:=1 to polypoints do
-        neu_pl^.plane[i]:=anfang_pl^.plane[i];
-    neu_pl^.mitte:=anfang_pl^.mitte;
+    neu_pl^.plane:=aktuell_pl^.plane;
+    neu_pl^.mitte:=aktuell_pl^.mitte;
     neu_pl^.next:=nil;
     neu_pl^.visible:=true;
-    temp_pl:=neu_pl;
-    help2:=temp_pl;
-    for i:=2 to nofpolys do
-    begin
-      new(neu_pl);
-      for j:=1 to polypoints do
-        neu_pl^.plane:=aktuell_pl^.plane;
-      neu_pl^.mitte:=aktuell_pl^.mitte;
-      neu_pl^.next:=nil;
-      neu_pl^.visible:=true;
-      help2^.next:=neu_pl;
-      help2:=neu_pl;
-      aktuell_pl:=aktuell_pl^.next;
-    end;
-    aktuell_pl:=temp_pl;
+    help2^.next:=neu_pl;
+    help2:=neu_pl;
+    aktuell_pl:=aktuell_pl^.next;
+  end;
+  aktuell_pl:=temp_pl;
 end;
 
 {___________________________________________________________________________________}
