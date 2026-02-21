@@ -3,3 +3,7 @@
 *.a
 *.ppu
 *.exe
+
+GPATH
+GRTAGS
+GTAGS

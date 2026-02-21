@@ -15,6 +15,11 @@ This demo incorporates some demoscene programming techniques from the mid-1990s 
 
 ## Demo Elements
 
+![Demo Screenshot 1](media/demo_001.png)
+![Demo Screenshot 2](media/demo_002.png)
+![Demo Screenshot 3](media/demo_003.png)
+![Demo Screenshot 4](media/demo_004.png)
+
 ### 1. 3D Letter Animation
 - Flying 3D letters
 - Letters rotate and zoom through 3D space
